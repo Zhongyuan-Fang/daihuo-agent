@@ -31,7 +31,7 @@
 
 ## 快速开始
 
-需要 **Python 3.9+**，零第三方依赖，不需要 `pip install`，不需要配置任何密钥。
+需要 **Python 3.10+**，零第三方依赖，不需要 `pip install`，不需要配置任何密钥。
 
 ```bash
 git clone https://github.com/Zhongyuan-Fang/daihuo-agent.git

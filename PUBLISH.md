@@ -65,7 +65,7 @@ git push -u origin main
 python3 ~/.workbuddy-ai/skills/daihuo-agent/scripts/engine.py demo
 输出六段 JSON 即安装成功。
 
-环境：Python 3.9+，零第三方依赖，无需 API Key。
+环境：Python 3.10+，零第三方依赖，无需 API Key。
 ```
 
 1. 把那个 zip 文件**拖进**页面下方的附件框

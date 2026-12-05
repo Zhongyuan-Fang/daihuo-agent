@@ -7,7 +7,7 @@ name = "daihuo-agent"
 version = "1.0.0"
 description = "Six-capability e-commerce promotion toolkit: intent scoring, product heat, selection, content generation, comment concierge, attribution diagnosis. Pure stdlib, no API keys."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Jennifer_Fang" }]
 keywords = ["ecommerce", "agent", "skill", "product-selection", "content-generation", "llm-tools"]
