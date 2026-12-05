@@ -31,7 +31,7 @@ The cost is equally clear: this is a rules engine, not a category expert. Market
 
 ## Quick start
 
-Requires **Python 3.8+**. Zero third-party dependencies, no `pip install`, no keys to configure.
+Requires **Python 3.9+**. Zero third-party dependencies, no `pip install`, no keys to configure.
 
 ```bash
 git clone https://github.com/Zhongyuan-Fang/daihuo-agent.git
