@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Build artifacts
+dist/
+build/
+*.zip
+*.tar.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local input data — never commit real business data
+# Uncomment if you keep working files in the repo
+# data/
+# *.local.txt
+# params.txt
+# comps.txt
+# comments.txt

@@ -1,0 +1,101 @@
+name: verify
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    name: engine demo (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run demo
+        run: python3 scripts/engine.py demo > /tmp/demo.json
+
+      - name: Assert all six capabilities emitted valid JSON
+        run: |
+          python3 - <<'PY'
+          import json, sys
+
+          data = json.load(open("/tmp/demo.json"))
+          expected = [
+              "1_intent", "2_hot", "3_select",
+              "4_content", "5_comment", "6_diagnose",
+          ]
+          missing = [k for k in expected if k not in data]
+          if missing:
+              sys.exit(f"FAIL: missing keys in demo output: {missing}")
+
+          intents = data["1_intent"]
+          if not intents:
+              sys.exit("FAIL: 1_intent is empty")
+          out_of_range = [i for i in intents if not 0 <= i["score"] <= 1]
+          if out_of_range:
+              sys.exit(f"FAIL: intent scores outside 0..1: {out_of_range}")
+
+          print(f"OK: {len(expected)} capabilities present, "
+                f"{len(intents)} intents scored")
+          PY
+
+      - name: Verify sample inputs still parse
+        run: |
+          python3 scripts/engine.py intent --input assets/sample-queries.txt > /dev/null
+          python3 scripts/engine.py hot --input assets/sample-products.txt > /dev/null
+          python3 scripts/engine.py diagnose --input assets/sample-stats.txt > /dev/null
+          echo "OK: all three sample files parsed"
+
+      - name: Check stdlib-only (no third-party imports)
+        run: |
+          python3 - <<'PY'
+          import ast, sys
+
+          tree = ast.parse(open("scripts/engine.py").read())
+          mods = set()
+          for node in ast.walk(tree):
+              if isinstance(node, ast.Import):
+                  mods.update(a.name.split(".")[0] for a in node.names)
+              elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                  mods.add(node.module.split(".")[0])
+
+          # stdlib_module_names exists from 3.10; the 3.8 leg can't use it,
+          # so fall back to a conservative allowlist there.
+          if hasattr(sys, "stdlib_module_names"):
+              std = set(sys.stdlib_module_names)
+          else:
+              std = {"re", "sys", "json", "argparse", "os", "io", "math",
+                     "typing", "collections", "itertools", "functools",
+                     "pathlib", "textwrap", "unicodedata", "dataclasses"}
+
+          external = sorted(m for m in mods if m not in std)
+          print(f"imports: {sorted(mods)}")
+          if external:
+              sys.exit(f"FAIL: third-party imports found: {external}")
+          print("OK: stdlib only")
+          PY
+
+  skill-frontmatter:
+    name: SKILL.md frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assert name/description present and path not nested
+        run: |
+          test -f SKILL.md || { echo "FAIL: SKILL.md missing at repo root"; exit 1; }
+          head -1 SKILL.md | grep -qx -- '---' || { echo "FAIL: no frontmatter"; exit 1; }
+          grep -q '^name: daihuo-agent' SKILL.md || { echo "FAIL: name mismatch"; exit 1; }
+          grep -q '^description: ' SKILL.md || { echo "FAIL: no description"; exit 1; }
+          test ! -d daihuo-agent/daihuo-agent || { echo "FAIL: nested skill dir"; exit 1; }
+          echo "OK: frontmatter valid"

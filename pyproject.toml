@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daihuo-agent"
+version = "1.0.0"
+description = "Six-capability e-commerce promotion toolkit: intent scoring, product heat, selection, content generation, comment concierge, attribution diagnosis. Pure stdlib, no API keys."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "<YOUR NAME>" }]
+keywords = ["ecommerce", "agent", "skill", "product-selection", "content-generation", "llm-tools"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/<your-username>/daihuo-agent"
+
+# No console_scripts: engine.py is shipped as a standalone script
+# (`python3 scripts/engine.py <cmd>`), not installed as a package module.
+[tool.setuptools]
+py-modules = []
