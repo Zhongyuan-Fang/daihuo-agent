@@ -20,7 +20,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/Jennifer_Fang/daihuo-agent"
+Homepage = "https://github.com/Zhongyuan-Fang/daihuo-agent"
 
 # No console_scripts: engine.py is shipped as a standalone script
 # (`python3 scripts/engine.py <cmd>`), not installed as a package module.
