@@ -34,7 +34,7 @@ The cost is equally clear: this is a rules engine, not a category expert. Market
 Requires **Python 3.8+**. Zero third-party dependencies, no `pip install`, no keys to configure.
 
 ```bash
-git clone https://github.com/<your-username>/daihuo-agent.git
+git clone https://github.com/Jennifer_Fang/daihuo-agent.git
 cd daihuo-agent
 
 # See all six capabilities at once
@@ -125,7 +125,7 @@ Returns a health score (base 78), the bottleneck stage, each problem with measur
 This repo is also a spec-compliant Agent Skill. Drop the whole directory into a Skill path:
 
 ```bash
-git clone https://github.com/<your-username>/daihuo-agent.git \
+git clone https://github.com/Jennifer_Fang/daihuo-agent.git \
   ~/.workbuddy-ai/skills/daihuo-agent
 ```
 

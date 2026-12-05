@@ -34,7 +34,7 @@
 需要 **Python 3.8+**，零第三方依赖，不需要 `pip install`，不需要配置任何密钥。
 
 ```bash
-git clone https://github.com/<你的用户名>/daihuo-agent.git
+git clone https://github.com/zhongfang4-c/daihuo-agent.git
 cd daihuo-agent
 
 # 一次看全六个能力的输出
@@ -125,7 +125,7 @@ python3 scripts/engine.py diagnose --input assets/sample-stats.txt
 这个仓库同时是一个符合规范的 Agent Skill。整个目录放进 Skill 路径即可：
 
 ```bash
-git clone https://github.com/<你的用户名>/daihuo-agent.git \
+git clone https://github.com/zhongfang4-c/daihuo-agent.git \
   ~/.workbuddy-ai/skills/daihuo-agent
 ```
 

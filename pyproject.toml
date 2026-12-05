@@ -9,7 +9,7 @@ description = "Six-capability e-commerce promotion toolkit: intent scoring, prod
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [{ name = "<YOUR NAME>" }]
+authors = [{ name = "Jennifer_Fang" }]
 keywords = ["ecommerce", "agent", "skill", "product-selection", "content-generation", "llm-tools"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -20,7 +20,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/<your-username>/daihuo-agent"
+Homepage = "https://github.com/Jennifer_Fang/daihuo-agent"
 
 # No console_scripts: engine.py is shipped as a standalone script
 # (`python3 scripts/engine.py <cmd>`), not installed as a package module.
